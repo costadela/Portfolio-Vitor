@@ -36,7 +36,12 @@ const translations = {
 
         proj1_title: "Landing Page Viagem 🌎",
         proj1_desc: "Meu primeiro projeto web, criado para apresentar um roteiro de viagem de forma visual, organizada e responsiva.",
+        
+        proj2_title: "Auto Certo JF 🚗",
         proj2_desc: "Plataforma de gestão para concessionárias. Centraliza a preparação de veículos, transferências e fluxo de compras em um só lugar.",
+
+        proj3_title: "Rayana Costa - Advocacia ⚖️",
+        proj3_desc: "Site institucional completo com áreas de atendimento, projetos sociais e venda de cursos, além de dashboard administrativo integrado para gestão de leads.",
 
         link_projeto: "Projeto",
         link_codigo: "Código",
@@ -88,7 +93,12 @@ const translations = {
 
         proj1_title: "Travel Landing Page 🌎",
         proj1_desc: "My first web project, designed to present a travel itinerary in a visual, organized, and responsive layout.",
+
+        proj2_title: "Dealership Operations 🚗",
         proj2_desc: "Management platform for car dealerships. Centralizes vehicle preparation, transfers, and purchase requests in one place.",
+
+        proj3_title: "Law Firm ⚖️",
+        proj3_desc: "Comprehensive institutional website featuring practice areas, social projects, course sales, and an integrated admin dashboard for lead management.",
 
         link_projeto: "Demo",
         link_codigo: "Code",
@@ -105,14 +115,17 @@ const translations = {
         footer_top: "Back to top ↑"
     }
 };
-/* CONTROLE DE IDIOMA*/
+
+/* CONTROLE DE IDIOMA */
 
 const langToggleBtn = document.getElementById('lang-toggle');
-const langText = langToggleBtn.querySelector('.lang-text');
+const langText = langToggleBtn ? langToggleBtn.querySelector('.lang-text') : null;
 
 function setLanguage(lang) {
     localStorage.setItem('lang', lang);
-    langText.textContent = lang === 'pt' ? 'EN' : 'PT';
+    if (langText) {
+        langText.textContent = lang === 'pt' ? 'EN' : 'PT';
+    }
 
     const elements = document.querySelectorAll('[data-i18n]');
     elements.forEach((el) => {
@@ -126,11 +139,13 @@ function setLanguage(lang) {
 const savedLang = localStorage.getItem('lang') || 'pt';
 setLanguage(savedLang);
 
-langToggleBtn.addEventListener('click', () => {
-    const currentLang = localStorage.getItem('lang') || 'pt';
-    const newLang = currentLang === 'pt' ? 'en' : 'pt';
-    setLanguage(newLang);
-});
+if (langToggleBtn) {
+    langToggleBtn.addEventListener('click', () => {
+        const currentLang = localStorage.getItem('lang') || 'pt';
+        const newLang = currentLang === 'pt' ? 'en' : 'pt';
+        setLanguage(newLang);
+    });
+}
 
 /* CONTROLE DE DARK MODE */
 
@@ -148,7 +163,6 @@ function setTheme(theme) {
 // Verifica tema salvo ou preferência do sistema/navegador
 const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
 const savedTheme = localStorage.getItem('theme') || (prefersDark ? 'dark' : 'light');
-
 
 setTheme(savedTheme);
 
