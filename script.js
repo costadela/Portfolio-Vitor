@@ -294,6 +294,95 @@ $('grabber').addEventListener('click', () => {
   closeSheet();
 });
 
+/* ---------- Projetos em acordeão ----------
+   Só um item aberto por vez. Abrir um item gira o chevron (CSS),
+   troca a imagem da prévia com fade e atualiza o endereço na barra. */
+const accBtns = [...document.querySelectorAll('.acc-btn')];
+const shots = document.querySelectorAll('.shot');
+const previewUrl = $('previewUrl');
+
+function openProject(i) {
+  accBtns.forEach((btn, j) => {
+    const on = j === i;
+    btn.setAttribute('aria-expanded', String(on));
+    btn.closest('.acc-item').classList.toggle('open', on);
+    shots[j].classList.toggle('on', on);
+    if (on) shots[j].removeAttribute('aria-hidden');
+    else shots[j].setAttribute('aria-hidden', 'true');
+  });
+  previewUrl.textContent = new URL(projects[i].live).hostname;
+}
+
+// Celular e tablet: uma cópia da janela de prévia dentro de cada item,
+// com a imagem e o endereço daquele projeto, entre o título e a descrição
+const browserFrame = document.querySelector('.preview .browser');
+accBtns.forEach((btn, i) => {
+  const copy = browserFrame.cloneNode(true);
+  copy.classList.add('acc-shot');
+  copy.querySelector('#previewUrl').removeAttribute('id');
+  copy.querySelector('.browser-url').textContent = new URL(projects[i].live).hostname;
+  copy.querySelectorAll('.shot').forEach((img, j) => {
+    if (j === i) { img.classList.add('on'); img.removeAttribute('aria-hidden'); }
+    else img.remove();
+  });
+  const inner = btn.closest('.acc-item').querySelector('.acc-inner');
+  inner.prepend(copy);
+});
+
+// Celular e tablet: se o item aberto fica fora da tela, rola até o topo dele.
+// A conta já desconta a altura do item de cima que está fechando.
+const stacked = matchMedia('(max-width: 1023px)');
+const calm = matchMedia('(prefers-reduced-motion: reduce)');
+function bringIntoView(i, closing) {
+  if (!stacked.matches) return;
+  const item = accBtns[i].closest('.acc-item');
+  let top = item.getBoundingClientRect().top;
+  if (closing !== null && closing < i) {
+    top -= accBtns[closing].closest('.acc-item').querySelector('.acc-panel').offsetHeight;
+  }
+  const navH = nav.offsetHeight;
+  if (top >= navH && top <= innerHeight * 0.6) return;
+  scrollTo({ top: scrollY + top - navH - 12, behavior: calm.matches ? 'auto' : 'smooth' });
+}
+
+accBtns.forEach((btn, i) => {
+  btn.addEventListener('click', () => {
+    const closing = accBtns.findIndex((b) => b.getAttribute('aria-expanded') === 'true');
+    if (closing === i) return;
+    openProject(i);
+    bringIntoView(i, closing === -1 ? null : closing);
+  });
+  // Setas, Home e End passam de um cabeçalho para outro
+  btn.addEventListener('keydown', (e) => {
+    const last = accBtns.length - 1;
+    const next = { ArrowDown: i === last ? 0 : i + 1, ArrowUp: i === 0 ? last : i - 1, Home: 0, End: last }[e.key];
+    if (next === undefined) return;
+    e.preventDefault();
+    accBtns[next].focus();
+  });
+});
+openProject(0);
+
+/* ---------- Montagem das seções ----------
+   Cada peça fica escondida até entrar na tela; ao entrar, ganha .in e a
+   transição do CSS a traz para o lugar. Anima uma vez só, como no site da Apple. */
+document.documentElement.classList.add('js');
+const pieces = document.querySelectorAll(
+  '.section-title, .contact-title, .quote-2, .about-text p, .skills-col, .showcase, ' +
+  '.contact-label, .contact-text, .contact-question, .contact-buttons'
+);
+const revealer = new IntersectionObserver((entries) => {
+  entries.forEach((entry) => {
+    if (!entry.isIntersecting) return;
+    entry.target.classList.add('in');
+    revealer.unobserve(entry.target);
+  });
+}, { rootMargin: '0px 0px -12% 0px' });
+pieces.forEach((el) => {
+  el.classList.add('reveal');
+  revealer.observe(el);
+});
+
 /* Ano do rodapé sempre atualizado */
 $('year').textContent = new Date().getFullYear();
 updateLabels();

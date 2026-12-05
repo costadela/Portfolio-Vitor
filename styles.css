@@ -77,7 +77,7 @@ p { margin: 0; }
 }
 .section-title {
   margin: 0 0 40px;
-  font-size: clamp(36px, 5vw, 56px);
+  font-size: clamp(30px, 5vw, 56px);
   line-height: 1.07;
   letter-spacing: -0.028em;
   font-weight: 700;
@@ -156,12 +156,13 @@ html[data-theme="dark"] .i-moon { display: none; }
   animation: menuIn .35s var(--ease) both;
 }
 .mobile-menu[hidden] { display: none; }
-.mobile-menu a { padding: 10px 0; font-size: 40px; font-weight: 400; letter-spacing: -0.025em; }
+.mobile-menu a { padding: 10px 0; font-size: 28px; font-weight: 400; letter-spacing: -0.025em; }
 
 /* Computador: tudo centralizado numa linha */
 @media (min-width: 735px) {
   .nav-row { max-width: 980px; justify-content: center; gap: 40px; }
-  .nav-links { display: contents; }
+  /* Links e botões viram itens da mesma linha: todos ficam a 40px um do outro */
+  .nav-links, .nav-tools { display: contents; }
   .nav-logo img { height: 14px; }
   .nav-tools .icon-btn { width: auto; min-width: 22px; padding: 0 2px; }
   .mobile-menu { display: none !important; }
@@ -210,6 +211,7 @@ html[data-theme="dark"] .i-moon { display: none; }
 .hero-arrow { width: 44px; height: 44px; margin: 28px auto 0; display: flex; align-items: center; justify-content: center; color: var(--gray); }
 .hover-hint { margin-top: 6px; font-size: 12px; letter-spacing: .02em; color: var(--gray); animation: fadeIn .8s ease 1.4s both; transition: opacity .4s; }
 .hover-hint.gone { opacity: 0; pointer-events: none; }
+@media (max-width: 734px) { .hover-hint { display: none; } }
 
 /* ---------- 5. Frase ---------- */
 .quote {
@@ -280,80 +282,123 @@ html[data-theme="dark"] .i-moon { display: none; }
 .skill-sub { margin-bottom: 6px; font-size: 13px; font-weight: 600; }
 .skill-list { font-size: 15px; line-height: 1.7; color: var(--text3); }
 
-/* ---------- 7. Projetos ---------- */
-.projects { background: var(--bg2); padding: 0 22px; transition: background-color .4s ease; }
+/* ---------- 7. Projetos ----------
+   Um painel único: acordeão à esquerda, prévia numa janela de navegador à direita.
+   O painel usa --bg2, então a seção fica com o fundo da página (--bg) para ele aparecer. */
+.projects { padding: 96px 22px; }
 .projects-inner { max-width: 1120px; margin: 0 auto; }
-.project-screen {
-  min-height: 100vh;
-  padding: 92px 0 40px;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-}
-.tile {
-  background: var(--bg);
-  border-radius: 32px;
-  overflow: hidden;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  text-align: center;
-  padding-top: 56px;
-}
-.tile-text { padding: 0 32px; }
 .kicker { margin-bottom: 14px; font-size: 11px; font-weight: 500; letter-spacing: .16em; color: var(--gray); }
-.tile h3 { margin: 0 0 10px; font-size: clamp(32px, 4.4vw, 52px); line-height: 1.05; letter-spacing: -0.035em; font-weight: 700; }
-.tile-desc { max-width: 560px; margin: 0 auto 22px; font-size: clamp(17px, 1.8vw, 21px); line-height: 1.4; color: var(--text2); }
-.tile-shot {
+
+.showcase {
+  display: grid;
+  grid-template-columns: minmax(260px, 360px) 1fr;
+  align-items: center;
+  gap: 48px;
+  padding: 48px;
+  border-radius: 28px;
+  background: var(--bg2);
+  transition: background-color .4s ease;
+}
+
+/* Acordeão */
+.acc-item { border-bottom: 1px solid var(--line); }
+.acc-item:first-child { border-top: 1px solid var(--line); }
+.acc-head { margin: 0; font: inherit; }
+.acc-btn {
   width: 100%;
-  margin-top: 32px;
-  padding: 24px 48px 56px;
+  padding: 20px 0;
   border: 0;
-  background: linear-gradient(var(--bg), var(--bg2));
+  background: none;
+  color: var(--text);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  text-align: left;
+  font: inherit;
   cursor: pointer;
 }
+.acc-btn:focus-visible { outline: 2px solid var(--text2); outline-offset: 4px; border-radius: 6px; }
+.acc-titles { display: flex; flex-direction: column; }
+.acc-btn .kicker { margin-bottom: 6px; }
+.acc-title { font-size: 21px; line-height: 1.2; letter-spacing: -0.015em; font-weight: 600; }
+.acc-btn:hover .acc-title { color: var(--text3); }
+.acc-chev { flex: none; color: var(--text2); transition: transform .45s var(--ease); }
+.acc-item.open .acc-chev { transform: rotate(180deg); }
 
-/* Notebook desenhado em CSS */
-.laptop { width: min(820px, 100%); margin: 0 auto; }
-.laptop-screen {
-  padding: 2.2% 2.2% 3%;
-  border-radius: 18px 18px 0 0;
-  background: #1D1D1F;
-  box-shadow: 0 40px 80px rgba(0, 0, 0, .16);
-  transition: transform .5s var(--ease);
+/* Abre e fecha animando a altura: 0fr → 1fr.
+   Fechado também fica invisível, então o Tab não entra no botão escondido. */
+.acc-panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  visibility: hidden;
+  transition: grid-template-rows .45s var(--ease), visibility 0s .45s;
 }
-.laptop-screen img { width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; object-position: top; border-radius: 4px; background: #000; }
-.laptop-base {
-  position: relative;
-  height: 14px;
-  margin: 0 -6%;
-  border-radius: 0 0 14px 14px;
-  background: linear-gradient(#E8E8ED, #B9B9BF);
+.acc-item.open .acc-panel { grid-template-rows: 1fr; visibility: visible; transition-delay: 0s; }
+.acc-inner { min-height: 0; overflow: hidden; }
+.acc-desc { margin: 0 0 20px; font-size: 15px; line-height: 1.5; color: var(--text2); }
+.acc-inner .btn-dark { margin-bottom: 24px; }
+
+/* Prévia numa janela de navegador */
+.preview { min-width: 0; display: flex; justify-content: center; }
+.browser {
+  width: 100%;
+  /* Limita a largura para a janela caber na altura do painel */
+  max-width: calc((100svh - 260px) * 1.6);
+  border-radius: 14px;
+  overflow: hidden;
+  background: var(--bg);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, .12), 0 0 0 1px var(--glass-line);
 }
-.laptop-base::after {
-  content: "";
+.browser-bar {
+  height: 34px;
+  padding: 0 14px;
+  /* Pontinhos à esquerda, endereço no centro, coluna vazia igual à direita para manter o centro */
+  display: grid;
+  grid-template-columns: 42px minmax(0, 1fr) 42px;
+  align-items: center;
+  gap: 8px;
+  border-bottom: 1px solid var(--line);
+}
+.browser-dots { display: flex; gap: 6px; }
+.browser-dots i { width: 10px; height: 10px; border-radius: 50%; background: var(--dim); }
+.browser-url { min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; text-align: center; font-size: 12px; color: var(--gray); letter-spacing: .01em; }
+.browser-view { position: relative; aspect-ratio: 16 / 10; background: var(--bg2); }
+.shot {
   position: absolute;
-  left: 43%; top: 0;
-  width: 14%; height: 5px;
-  border-radius: 0 0 8px 8px;
-  background: #A1A1A6;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+  opacity: 0;
+  transition: opacity .35s ease;
 }
-.tile-shot:hover .laptop-screen { transform: translateY(-6px); }
+.shot.on { opacity: 1; }
 
-/* Computador: texto à esquerda, notebook à direita */
-@media (min-width: 1024px) {
-  .tile { flex-direction: row; align-items: stretch; text-align: left; padding: 0; }
-  .tile-text { flex: 0 0 38%; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; padding: 56px 8px 56px 64px; }
-  .tile-desc { margin-left: 0; margin-right: 0; }
-  .tile-shot { flex: 1 1 auto; width: auto; margin-top: 0; display: flex; align-items: center; justify-content: center; padding: 56px; background: var(--bg); }
-  .laptop { width: min(640px, 100%); }
+/* Prévia dentro do item aberto: o script.js cria uma cópia da janela em cada item.
+   No computador ela fica escondida e vale a prévia da direita. */
+.acc-shot { display: none; }
+
+/* Celular e tablet: uma coluna só, com a prévia dentro do item aberto */
+@media (max-width: 1023px) {
+  .showcase { display: block; padding: 8px 28px; }
+  .js .preview { display: none; }
+  .js .acc-shot { display: block; max-width: none; margin: 4px 0 20px; }
+  .acc-item:first-child { border-top: 0; }
+  .acc-item:last-child { border-bottom: 0; }
 }
-/* Celular: cartões menores */
 @media (max-width: 734px) {
-  .tile { border-radius: 24px; }
-  .tile-text { padding: 28px 24px 0; }
-  .tile-shot { padding: 16px 28px 36px; }
+  .projects { padding: 72px 16px; }
+  .showcase { padding: 4px 20px; border-radius: 24px; }
+  .browser { border-radius: 10px; }
+  .browser-bar { height: 26px; padding: 0 10px; grid-template-columns: 34px minmax(0, 1fr) 34px; }
+  .browser-dots { gap: 5px; }
+  .browser-dots i { width: 8px; height: 8px; }
+  .browser-url { font-size: 11px; }
+  .acc-title { font-size: 19px; }
 }
+
 
 /* ---------- 8. Contato e rodapé ---------- */
 .contact {
@@ -371,15 +416,15 @@ html[data-theme="dark"] .i-moon { display: none; }
   max-width: 1180px;
   margin: 0 auto;
   padding: 0 4px;
-  font-size: clamp(25px, 7vw, 76px);
+  font-size: clamp(28px, 5.2vw, 56px);
   line-height: 1.08;
   letter-spacing: -0.03em;
   font-weight: 700;
   text-wrap: balance;
 }
 .contact-text { max-width: 560px; margin: 28px auto 0; font-size: clamp(16px, 1.8vw, 21px); line-height: 1.5; color: #A1A1A6; }
-.contact-question { max-width: 600px; margin: 28px auto 0; font-size: clamp(19px, 2.6vw, 30px); line-height: 1.25; letter-spacing: -0.02em; font-weight: 600; text-wrap: balance; }
-.contact-buttons { margin-top: 48px; display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+.contact-question { max-width: 600px; margin: 48px auto 0; font-size: clamp(17px, 1.9vw, 21px); line-height: 1.35; letter-spacing: -0.01em; font-weight: 500; text-wrap: balance; }
+.contact-buttons { margin-top: 20px; display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
 @media (max-width: 734px) { .fit-en { font-size: .88em; } }
 
 .footer {
@@ -429,7 +474,7 @@ html[data-theme="dark"] .i-moon { display: none; }
 .sheet-scroll { flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; }
 .sheet-content { max-width: 680px; margin: 0 auto; padding: 8px clamp(24px, 5vw, 48px) 36px; }
 .sheet-content .kicker { margin-bottom: 12px; }
-.sheet-title { margin: 0 0 16px; font-size: clamp(30px, 5vw, 44px); line-height: 1.08; letter-spacing: -0.035em; font-weight: 700; text-wrap: balance; }
+.sheet-title { margin: 0 0 16px; font-size: clamp(26px, 5vw, 44px); line-height: 1.08; letter-spacing: -0.035em; font-weight: 700; text-wrap: balance; }
 .sheet-desc { font-size: 19px; line-height: 1.5; color: var(--text2); }
 .sheet-image { margin: 24px 0 36px; border-radius: 14px; overflow: hidden; box-shadow: 0 20px 50px rgba(0, 0, 0, .12), 0 0 0 1px rgba(0, 0, 0, .05); }
 .sheet-image img { width: 100%; height: auto; }
@@ -449,12 +494,10 @@ html[data-theme="dark"] .i-moon { display: none; }
 
 /* ---------- 10. Animações ---------- */
 @keyframes rise { from { opacity: 0; transform: translateY(28px); } to { opacity: 1; transform: none; } }
-@keyframes reveal { from { opacity: 0; transform: translateY(48px) scale(.98); } to { opacity: 1; transform: none; } }
 @keyframes heroOut { to { opacity: 0; transform: scale(.9) translateY(-40px); } }
 @keyframes bob { 50% { transform: translateY(6px); } }
 @keyframes lightUp { from { background-position: 100% 0; } to { background-position: 0 0; } }
 @keyframes tagColor { from { background-position: 0 0; } to { background-position: 100% 0; } }
-@keyframes sceneIn { from { transform: scale(.84) translateY(40px); opacity: .3; } to { transform: none; opacity: 1; } }
 @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
 @keyframes fadeOut { from { opacity: 1; } to { opacity: 0; } }
 @keyframes menuIn { from { opacity: 0; transform: translateY(-8px); } to { opacity: 1; transform: none; } }
@@ -462,6 +505,21 @@ html[data-theme="dark"] .i-moon { display: none; }
 @keyframes sheetOut { from { transform: none; } to { transform: translateY(100%); } }
 
 .rise { animation: rise 1s var(--ease) both; }
+
+/* Montagem das seções: o script.js marca as peças com .reveal e adiciona .in
+   quando cada uma entra na tela. A animação roda no próprio tempo, então
+   aparece igual com scroll lento ou rápido. Sem JavaScript, tudo aparece pronto. */
+.js .reveal {
+  opacity: 0;
+  transform: translateY(40px) scale(.98);
+  transition: opacity .9s var(--ease) var(--d, 0s), transform 1.1s var(--ease) var(--d, 0s);
+}
+.js .reveal.in { opacity: 1; transform: none; }
+/* Peças lado a lado entram em sequência */
+.skills-col:nth-child(2), .contact-title { --d: .12s; }
+.skills-col:nth-child(3), .contact-text { --d: .24s; }
+.contact-question { --d: .36s; }
+.contact-buttons { --d: .48s; }
 .bob { animation: bob 2.4s ease-in-out infinite; }
 
 /* Animações ligadas à rolagem (Chrome, Edge e Safari 26+).
@@ -469,14 +527,13 @@ html[data-theme="dark"] .i-moon { display: none; }
 @supports (animation-timeline: view()) {
   .hero { view-timeline: --hero; }
   .hero-inner { animation: heroOut linear both; animation-timeline: --hero; animation-range: exit 0% exit 70%; }
-  .reveal { animation: reveal linear both; animation-timeline: view(); animation-range: entry 0% cover 28%; }
   .lit-scroll { animation: lightUp linear both; animation-timeline: view(); animation-range: entry 20% cover 50%; }
   .tag-grad { animation: tagColor linear both; animation-timeline: view(); animation-range: entry 10% cover 60%; }
-  .scene { animation: sceneIn linear both; animation-timeline: view(); animation-range: entry 0% cover 45%; }
 }
 
 /* Quem pede menos movimento no sistema vê tudo parado */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
   html { scroll-behavior: auto; }
+  .js .reveal { opacity: 1; transform: none; }
 }

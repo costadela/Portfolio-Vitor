@@ -88,7 +88,7 @@
       <a href="#intro" class="hero-arrow rise" style="animation-delay:.6s" aria-label="Rolar para a próxima seção">
         <svg class="bob" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg>
       </a>
-      <p class="hover-hint" id="hoverHint"><span class="pt">Passe o mouse sobre o nome</span><span class="en" lang="en">Move your cursor over the name</span></p>
+      <p class="hover-hint" id="hoverHint"><span class="pt">Mova o cursor</span><span class="en" lang="en">Move your cursor</span></p>
     </div>
   </section>
 
@@ -137,59 +137,77 @@
   <!-- ============ PROJETOS ============ -->
   <section id="projetos" class="projects">
     <div class="projects-inner">
+      <h2 class="section-title reveal"><span class="pt">Quando o conhecimento<br>ganha forma.</span><span class="en" lang="en">Where knowledge<br>takes shape.</span></h2>
 
-      <div class="project-screen">
-        <h2 class="section-title reveal"><span class="pt">Quando o conhecimento<br>ganha forma.</span><span class="en" lang="en">Where knowledge<br>takes shape.</span></h2>
-        <article class="tile">
-          <div class="tile-text">
-            <p class="kicker"><span class="pt">PROJETO</span><span class="en" lang="en">PROJECT</span> 01</p>
-            <h3><span class="pt">Projeto Viagem</span><span class="en" lang="en">Travel Project</span></h3>
-            <p class="tile-desc"><span class="pt">Uma página responsiva para apresentar um roteiro por três países da América do Sul.</span><span class="en" lang="en">A responsive page presenting an itinerary through three South American countries.</span></p>
-            <button class="btn-dark" type="button" data-open="0"><span class="pt">Ver detalhes</span><span class="en" lang="en">View details</span> <span aria-hidden="true">+</span></button>
-          </div>
-          <button class="tile-shot" type="button" data-open="0" aria-label="Ver detalhes do Projeto Viagem">
-            <div class="laptop scene">
-              <div class="laptop-screen"><img src="img/projeto-viagem.webp" alt="Projeto Viagem" loading="lazy" width="1400" height="865"></div>
-              <div class="laptop-base" aria-hidden="true"></div>
+      <div class="showcase">
+        <div class="acc">
+          <div class="acc-item open">
+            <h3 class="acc-head">
+              <button class="acc-btn" type="button" id="accBtn0" aria-expanded="true" aria-controls="accPanel0">
+                <span class="acc-titles">
+                  <span class="kicker"><span class="pt">PROJETO</span><span class="en" lang="en">PROJECT</span> 01</span>
+                  <span class="acc-title"><span class="pt">Projeto Viagem</span><span class="en" lang="en">Travel Project</span></span>
+                </span>
+                <svg class="acc-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+              </button>
+            </h3>
+            <div class="acc-panel" id="accPanel0" role="region" aria-labelledby="accBtn0">
+              <div class="acc-inner">
+                <p class="acc-desc"><span class="pt">Uma página responsiva para apresentar um roteiro por três países da América do Sul.</span><span class="en" lang="en">A responsive page presenting an itinerary through three South American countries.</span></p>
+                <button class="btn-dark" type="button" data-open="0"><span class="pt">Ver detalhes</span><span class="en" lang="en">View details</span> <span aria-hidden="true">+</span></button>
+              </div>
             </div>
-          </button>
-        </article>
-      </div>
-
-      <div class="project-screen">
-        <article class="tile">
-          <div class="tile-text">
-            <p class="kicker"><span class="pt">PROJETO</span><span class="en" lang="en">PROJECT</span> 02</p>
-            <h3>Rayana Costa Advocacia</h3>
-            <p class="tile-desc"><span class="pt">Site institucional com painel administrativo para gerenciamento de conteúdo e atendimento.</span><span class="en" lang="en">Institutional website with an admin panel to manage content and client contacts.</span></p>
-            <button class="btn-dark" type="button" data-open="1"><span class="pt">Ver detalhes</span><span class="en" lang="en">View details</span> <span aria-hidden="true">+</span></button>
           </div>
-          <button class="tile-shot" type="button" data-open="1" aria-label="Ver detalhes de Rayana Costa Advocacia">
-            <div class="laptop scene">
-              <div class="laptop-screen"><img src="img/rayana-costa.webp" alt="Rayana Costa Advocacia" loading="lazy" width="1174" height="759"></div>
-              <div class="laptop-base" aria-hidden="true"></div>
+          <div class="acc-item">
+            <h3 class="acc-head">
+              <button class="acc-btn" type="button" id="accBtn1" aria-expanded="false" aria-controls="accPanel1">
+                <span class="acc-titles">
+                  <span class="kicker"><span class="pt">PROJETO</span><span class="en" lang="en">PROJECT</span> 02</span>
+                  <span class="acc-title">Rayana Costa Advocacia</span>
+                </span>
+                <svg class="acc-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+              </button>
+            </h3>
+            <div class="acc-panel" id="accPanel1" role="region" aria-labelledby="accBtn1">
+              <div class="acc-inner">
+                <p class="acc-desc"><span class="pt">Site institucional com painel administrativo para gerenciamento de conteúdo e atendimento.</span><span class="en" lang="en">Institutional website with an admin panel to manage content and client contacts.</span></p>
+                <button class="btn-dark" type="button" data-open="1"><span class="pt">Ver detalhes</span><span class="en" lang="en">View details</span> <span aria-hidden="true">+</span></button>
+              </div>
             </div>
-          </button>
-        </article>
-      </div>
-
-      <div class="project-screen">
-        <article class="tile">
-          <div class="tile-text">
-            <p class="kicker"><span class="pt">PROJETO</span><span class="en" lang="en">PROJECT</span> 03</p>
-            <h3>McDev’s Burger</h3>
-            <p class="tile-desc"><span class="pt">Sistema web para hamburgueria, com cardápio dinâmico, autenticação de usuários e painel administrativo.</span><span class="en" lang="en">Web system for a burger restaurant, with a dynamic menu, user authentication and an admin panel.</span></p>
-            <button class="btn-dark" type="button" data-open="2"><span class="pt">Ver detalhes</span><span class="en" lang="en">View details</span> <span aria-hidden="true">+</span></button>
           </div>
-          <button class="tile-shot" type="button" data-open="2" aria-label="Ver detalhes de McDev’s Burger">
-            <div class="laptop scene">
-              <div class="laptop-screen"><img src="img/mcdevs-burger.webp" alt="McDev’s Burger" loading="lazy" width="1400" height="875"></div>
-              <div class="laptop-base" aria-hidden="true"></div>
+          <div class="acc-item">
+            <h3 class="acc-head">
+              <button class="acc-btn" type="button" id="accBtn2" aria-expanded="false" aria-controls="accPanel2">
+                <span class="acc-titles">
+                  <span class="kicker"><span class="pt">PROJETO</span><span class="en" lang="en">PROJECT</span> 03</span>
+                  <span class="acc-title">McDev’s Burger</span>
+                </span>
+                <svg class="acc-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+              </button>
+            </h3>
+            <div class="acc-panel" id="accPanel2" role="region" aria-labelledby="accBtn2">
+              <div class="acc-inner">
+                <p class="acc-desc"><span class="pt">Sistema web para hamburgueria, com cardápio dinâmico, autenticação de usuários e painel administrativo.</span><span class="en" lang="en">Web system for a burger restaurant, with a dynamic menu, user authentication and an admin panel.</span></p>
+                <button class="btn-dark" type="button" data-open="2"><span class="pt">Ver detalhes</span><span class="en" lang="en">View details</span> <span aria-hidden="true">+</span></button>
+              </div>
             </div>
-          </button>
-        </article>
-      </div>
+          </div>
+        </div>
 
+        <div class="preview">
+          <div class="browser">
+            <div class="browser-bar" aria-hidden="true">
+              <span class="browser-dots"><i></i><i></i><i></i></span>
+              <span class="browser-url" id="previewUrl">viagem.vitorcostadela.com</span>
+            </div>
+            <div class="browser-view">
+              <img class="shot on" src="img/projeto-viagem.webp" alt="Projeto Viagem" loading="lazy" width="1400" height="865">
+              <img class="shot" aria-hidden="true" src="img/rayana-costa.webp" alt="Rayana Costa Advocacia" loading="lazy" width="1174" height="759">
+              <img class="shot" aria-hidden="true" src="img/mcdevs-burger.webp" alt="McDev’s Burger" loading="lazy" width="1400" height="875">
+            </div>
+          </div>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -201,7 +219,7 @@
     <p class="contact-question"><span class="pt">Tem um problema que<br>precisa de uma solução?</span><span class="en" lang="en">Have a problem that<br>needs a solution?</span></p>
     <div class="contact-buttons">
       <a class="btn-light" href="https://wa.me/5532984386595" target="_blank" rel="noopener">WhatsApp</a>
-      <a class="btn-outline" href="https://www.linkedin.com/in/vitor-costadela-327213428" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="btn-outline" href="https://www.linkedin.com/in/vitorcostadela" target="_blank" rel="noopener">LinkedIn</a>
       <a class="btn-outline" href="mailto:vitor.costadela@hotmail.com">Email</a>
     </div>
   </section>
